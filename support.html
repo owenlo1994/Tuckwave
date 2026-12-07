@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support | 技術支援 — Tuckwave</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0b0f17;
+      --card: #131a26;
+      --text: #f3f6fb;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,0.10);
+      --accent: #33ccfa;
+      --badge-bg: rgba(51,204,250,0.15);
+      --badge-text: #74ddff;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #111827;
+        --muted: #4b5563;
+        --border: #e5e7eb;
+        --accent: #0072f5;
+        --badge-bg: #e8f3ff;
+        --badge-text: #0058c6;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 56px;
+    }
+    main { max-width: 780px; margin: 0 auto; }
+    header { margin-bottom: 24px; }
+    .brand {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 0.92rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 0.92rem; }
+    nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    nav a:hover { text-decoration: underline; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.28rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    h3 { margin: 16px 0 6px; font-size: 1.02rem; }
+    p, li { color: var(--text); font-size: 0.96rem; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    footer { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 28px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+
+    <header>
+      <div class="brand">Tuckwave Support</div>
+      <h1>Tuckwave Help &amp; Support / 常見問題與技術支援</h1>
+      <div class="meta">Version 1.0 (iOS) &middot; Cross-Site Web Radio, 10-Band EQ &amp; Spatial Audio</div>
+      <nav>
+        <a href="#faq-en">English FAQ</a>
+        <a href="#faq-zh">繁體中文常見問題</a>
+        <a href="./privacy.html">Privacy Policy / 隱私權政策</a>
+      </nav>
+    </header>
+
+    <section id="faq-en" lang="en">
+      <h2>Support &amp; FAQ (English)</h2>
+      <h3>How do I add custom stations or web streams?</h3>
+      <p>Tap the Home icon in the address bar and choose <strong>Add more channels</strong>, or paste any website or direct <code>.m3u8</code> / <code>.mp3</code> stream URL into the address bar.</p>
+
+      <h3>How do I use the 10-Band EQ, Spatial Audio, Sleep Fade-Out, and Car Mode?</h3>
+      <p>Tap the <strong>Open Player</strong> button on the bottom mini bar (or open the <strong>Settings</strong> tab) to access the full Aurora Music Player, 10-Band Graphic Equalizer, Spatial Audio modes (Headphone Crossfeed, 3D Wide, Concert Hall), Stable Volume, Modes (Sleep Fade-Out &amp; Default Video Quality), Lyrics, and anti-mistouch Car Mode.</p>
+
+      <h3>How do I import browser bookmarks into playlists?</h3>
+      <p>Go to <strong>Settings &rarr; Browser &amp; General &rarr; Import Bookmarks</strong> and select a standard HTML or JSON bookmarks file to import straight into Favorite or a new playlist.</p>
+
+      <h3>Direct Contact</h3>
+      <p>Need help or have feedback? Contact us directly at <a href="mailto:owenlo1994@protonmail.com">owenlo1994@protonmail.com</a>.</p>
+    </section>
+
+    <section id="faq-zh" lang="zh-Hant">
+      <h2>常見問題與支援（繁體中文）</h2>
+      <h3>如何新增自訂電台或網頁頻道？</h3>
+      <p>點擊網址列旁的「首頁」圖示並選擇<strong>新增自訂頻道</strong>，或在網址列直接搜尋關鍵字、輸入網站網址或 <code>.m3u8</code> / <code>.mp3</code> 串流連結。</p>
+
+      <h3>如何開啟完整播放器、10 段等化器、睡眠漸弱與車載模式？</h3>
+      <p>點擊底部播放列最右側的<strong>展開播放器</strong>圖示，或前往<strong>設定</strong>分頁，即可調整 10 段圖形 EQ、空間音訊、穩定音量、Modes（睡眠漸弱與預設畫質）、開源歌詞與防誤觸車載模式。</p>
+
+      <h3>如何聯絡開發者？</h3>
+      <p>任何建議或問題回報，歡迎寄信至 <a href="mailto:owenlo1994@protonmail.com">owenlo1994@protonmail.com</a>。</p>
+    </section>
+
+    <footer>
+      &copy; 2026 Tuckwave &middot; <a href="./privacy.html">Privacy Policy</a> &middot; <a href="./support.html">Support</a>
+    </footer>
+  </main>
+</body>
+</html>
