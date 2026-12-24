@@ -1,2 +1,2 @@
-# Tuckwave
-Tuckwave iOS — Privacy Policy &amp; Support
+# YourfreeYT
+YourfreeYT iOS — Privacy Policy &amp; Support
