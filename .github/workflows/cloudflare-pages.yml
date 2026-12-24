@@ -1,0 +1,83 @@
+name: Publish YourfreeYT to Cloudflare Pages
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yourfreeyt-cloudflare-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      PROJECT_NAME: yourfreeyt
+    steps:
+      - name: Check Cloudflare credentials
+        run: |
+          if [[ ! "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-fA-F]{32}$ || -z "$CLOUDFLARE_API_TOKEN" ]]; then
+            echo "::error::Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN in repository Actions secrets."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Find or create the Pages project
+        run: |
+          set -euo pipefail
+          projects="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects"
+          response="$RUNNER_TEMP/cloudflare-pages-project.json"
+          auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          status=$(curl -sS --max-time 30 -H "$auth" -o "$response" -w '%{http_code}' "$projects/$PROJECT_NAME")
+          if [[ "$status" == 404 ]]; then
+            payload=$(jq -cn --arg name "$PROJECT_NAME" '{name:$name,production_branch:"main"}')
+            status=$(curl -sS --max-time 30 -H "$auth" -H 'Content-Type: application/json' \
+              --data "$payload" -o "$response" -w '%{http_code}' "$projects")
+          fi
+          if [[ "$status" != 2* ]] || ! jq -e '.success' "$response" >/dev/null; then
+            jq -r '.errors[]?.message' "$response"
+            echo "::error::Cloudflare Pages project request failed (HTTP $status)."
+            exit 1
+          fi
+          hostname=$(jq -er '.result.subdomain' "$response")
+          [[ "$hostname" =~ ^yourfreeyt(-[a-z0-9]+)?\.pages\.dev$ ]]
+          branch=$(jq -er '.result.production_branch | select(length > 0)' "$response")
+          echo "PAGES_HOSTNAME=$hostname" >> "$GITHUB_ENV"
+          echo "PAGES_PRODUCTION_BRANCH=$branch" >> "$GITHUB_ENV"
+      - name: Publish the static pages
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/yourfreeyt-site"
+          mkdir -p "$site"
+          cp index.html privacy.html support.html _redirects "$site/"
+          npx --yes wrangler@4.177.0 pages deploy "$site" --project-name="$PROJECT_NAME" --branch="$PAGES_PRODUCTION_BRANCH"
+      - name: Verify public links
+        run: |
+          set -euo pipefail
+          for route in / /privacy.html /policy.html /support.html; do
+            url="https://$PAGES_HOSTNAME$route"
+            page="$RUNNER_TEMP/yourfreeyt-page.html"
+            verified=false
+            for attempt in {1..12}; do
+              if curl --fail --silent --location --max-time 10 "$url" -o "$page" &&
+                 grep -Eq '<title>.*YourfreeYT' "$page"; then
+                echo "Verified $url"
+                verified=true
+                break
+              fi
+              sleep 5
+            done
+            if [[ "$verified" != true ]]; then
+              echo "::error::Could not verify $url"
+              exit 1
+            fi
+          done
