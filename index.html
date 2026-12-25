@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YourfreeYT — Web Radio, 10-Band EQ & Spatial Audio</title>
+  <title>YourfreeYT- The web browser music player</title>
   <meta name="description" content="YourfreeYT is an iPhone web media player with background playback, playlists and a 10-band equalizer." />
-  <meta property="og:title" content="YourfreeYT for iPhone" />
+  <meta property="og:title" content="YourfreeYT- The web browser music player" />
   <meta property="og:description" content="Play web audio in the background and save your favorites in one place." />
+  <link rel="icon" type="image/png" href="./icon.png" />
   <script>
     if (window.location.hostname.endsWith(".github.io")) {
       window.location.replace("https://yourfreeyt.pages.dev/" + window.location.search + window.location.hash);
@@ -47,16 +48,7 @@
     }
     main { max-width: 780px; margin: 0 auto; }
     header { margin-bottom: 24px; }
-    .brand {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      margin-bottom: 10px;
-    }
+    .app-icon { display: block; border-radius: 16px; margin-bottom: 12px; }
     h1 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.02em; }
     .meta { color: var(--muted); font-size: 0.92rem; }
     nav { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 0.92rem; }
@@ -86,8 +78,8 @@
   <main>
 
     <header>
-      <div class="brand">YourfreeYT for iOS &middot; formerly Tuckwave</div>
-      <h1>YourfreeYT &mdash; Cross-Site Radio, 10-Band EQ &amp; Spatial Audio</h1>
+      <img class="app-icon" src="./icon.png" width="64" height="64" alt="" />
+      <h1>YourfreeYT- The web browser music player</h1>
       <div class="meta">Background Web Audio Player &amp; Privacy-First Browser</div>
       <nav>
         <a href="https://apps.apple.com/app/id6843855041">Download on the App Store</a>
