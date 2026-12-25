@@ -7,6 +7,11 @@
   <meta name="description" content="YourfreeYT is an iPhone web media player with background playback, playlists and a 10-band equalizer." />
   <meta property="og:title" content="YourfreeYT for iPhone" />
   <meta property="og:description" content="Play web audio in the background and save your favorites in one place." />
+  <script>
+    if (window.location.hostname.endsWith(".github.io")) {
+      window.location.replace("https://yourfreeyt.pages.dev/" + window.location.search + window.location.hash);
+    }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
